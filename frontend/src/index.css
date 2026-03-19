@@ -1,0 +1,99 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-ink: #171717;
+  --color-champagne: #f2e7d3;
+  --color-bronze: #8a5b3f;
+  --color-gold: #c9a961;
+  --color-mist: #ece8e1;
+  --color-cream: #f8f4ed;
+  --color-graphite: #57534e;
+  --color-line: #ddd4c7;
+  --radius-panel: 0.35rem;
+  --shadow-luxe: 0 18px 45px rgba(31, 24, 17, 0.08);
+  --transition-base: 220ms ease;
+  --site-header-height: 8.75rem;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --site-header-height: 5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-line;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      font-size: 17px;
+    }
+  }
+
+  body {
+    @apply bg-cream font-body text-ink antialiased;
+    background-image:
+      radial-gradient(circle at top right, rgba(201, 169, 97, 0.12), transparent 22%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(248, 244, 237, 1));
+  }
+
+  a {
+    @apply transition;
+  }
+}
+
+@layer components {
+  .lux-container {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-5 lg:px-6;
+  }
+
+  .lux-panel {
+    border-radius: var(--radius-panel);
+    box-shadow: var(--shadow-luxe);
+    @apply p-6 md:p-8;
+  }
+
+  .lux-card {
+    border-radius: var(--radius-panel);
+    box-shadow: var(--shadow-luxe);
+    @apply border bg-white p-5 md:p-6;
+    border-color: rgba(255, 255, 255, 0.5);
+    background-color: rgba(255, 255, 255, 0.95);
+  }
+
+  .lux-button-primary {
+    @apply inline-flex items-center justify-center gap-2.5 bg-ink px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-champagne transition hover:bg-stone-800;
+  }
+
+  .lux-button-secondary {
+    @apply inline-flex items-center justify-center gap-2.5 border px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition hover:border-white;
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+
+  .icon-pill {
+    @apply flex h-10 w-10 items-center justify-center text-base text-ink transition hover:text-bronze;
+  }
+
+  .lux-input {
+    @apply mt-2 w-full border border-line bg-white px-4 py-3 text-sm text-ink outline-none transition focus:border-ink;
+  }
+
+  .lux-input:focus {
+    box-shadow: 0 0 0 2px rgba(201, 169, 97, 0.15);
+  }
+
+  .lux-label {
+    @apply text-xs font-semibold uppercase tracking-[0.24em] text-graphite;
+    opacity: 0.7;
+  }
+}
