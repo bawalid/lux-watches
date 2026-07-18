@@ -11,15 +11,18 @@ dotenv.config();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const app = express();
-const port = process.env.PORT || 5001;
+const PORT = process.env.PORT || 5001;
 
 app.use(
   cors({
     origin: ["http://localhost:5173"],
-  })
+  }),
 );
 app.use(express.json());
-app.use("/assets", express.static(path.resolve(__dirname, "../frontend/src/assets")));
+app.use(
+  "/assets",
+  express.static(path.resolve(__dirname, "../frontend/src/assets")),
+);
 
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok", message: "Lux Watches API is running." });
@@ -34,8 +37,8 @@ app.use((req, res) => {
 const startServer = async () => {
   try {
     await connectDB();
-    app.listen(port, () => {
-      console.log(`Server running on port ${port}`);
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
     });
   } catch (error) {
     console.error(error.message);
